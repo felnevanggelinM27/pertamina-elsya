@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Pertamina | Website Informasi</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#101a2f;
+      --muted:#a9b4c7;
+      --text:#e8eefc;
+      --accent:#23c483;
+      --accent2:#3aa0ff;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background: radial-gradient(1200px 700px at 10% 0%, rgba(58,160,255,.18), transparent 55%),
+                  radial-gradient(900px 600px at 100% 10%, rgba(35,196,131,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92%); margin:0 auto}
+    header{
+      position:sticky; top:0; z-index:20;
+      background: rgba(11,18,32,.6);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: 0 10px 25px rgba(58,160,255,.20);
+    }
+    .navlinks{
+      display:flex; gap:14px; flex-wrap:wrap; align-items:center;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .navlinks a{padding:8px 10px; border-radius:12px}
+    .navlinks a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .cta{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border: none;
+      color:#08101e;
+      box-shadow: 0 18px 45px rgba(35,196,131,.22);
+    }
+    .btn.primary:hover{filter:brightness(1.05)}
+    .hero{
+      padding:58px 0 20px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.3fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      color:var(--muted);
+      background: rgba(255,255,255,.05);
+      font-weight:700;
+      width:fit-content;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(35,196,131,.14);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height:1.15;
+      letter-spacing:-.6px;
+    }
+    .lead{color:var(--muted); font-size: 1.05rem}
+    .heroCard{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .statGrid{
+      display:grid; grid-template-columns: repeat(2, 1fr); gap:12px;
+    }
+    .stat{
+      background: rgba(16,26,47,.65);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:14px;
+    }
+    .stat .k{font-size:1.25rem; font-weight:900}
+    .stat .t{color:var(--muted); font-weight:700; font-size:.9rem}
+    section{padding:42px 0}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:18px;
+      margin-bottom:16px;
+    }
+    .sectionTitle h2{margin:0; font-size:1.6rem}
+    .sectionTitle p{margin:0; color:var(--muted); max-width: 70ch}
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: rgba(16,26,47,.55);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.22);
+    }
+    .card h3{margin:0 0 8px}
+    .card p{margin:0; color:var(--muted)}
+    .chipRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+    .chip{
+      font-size:.85rem;
+      color:var(--muted);
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      font-weight:700;
+    }
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+      align-items:start;
+    }
+    .timeline{
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .step{
+      display:flex; gap:12px;
+      padding:14px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background: rgba(255,255,255,.04);
+    }
+    .step .num{
+      width:34px; height:34px; border-radius:12px;
+      background: rgba(58,160,255,.18);
+      display:grid; place-items:center;
+      font-weight:900;
+      border:1px solid rgba(58,160,255,.35);
+    }
+    .news{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+    }
+    .newsList{display:flex; flex-direction:column; gap:12px}
+    .newsItem{
+      padding:14px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background: rgba(255,255,255,.04);
+    }
+    .newsItem small{color:var(--muted); font-weight:700}
+    .newsItem h4{margin:6px 0}
+    .newsItem p{margin:0; color:var(--muted)}
+    form{
+      display:grid; gap:10px;
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus, textarea:focus{border-color: rgba(58,160,255,.55)}
+    footer{
+      padding:26px 0;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns: 1fr}
+      .cards{grid-template-columns: 1fr}
+      .twoCol{grid-template-columns: 1fr}
+      .news{grid-template-columns: 1fr}
+      .statGrid{grid-template-columns: repeat(2, 1fr)}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#beranda" aria-label="Beranda">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-size:1rem; line-height:1.05;">Website Informasi</div>
+          <div style="color:var(--muted); font-weight:700; font-size:.9rem;">Tentang Pertamina</div>
+        </div>
+      </a>
+
+      <nav class="navlinks" aria-label="Navigasi">
+        <a href="#profil">Profil</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#program">Program</a>
+        <a href="#berita">Berita</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="cta">
+        <button class="btn" id="toggleTheme" type="button">Mode</button>
+        <a class="btn primary" href="#kontak">Hubungi</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="container heroGrid">
+        <div>
+          <div class="badge"><span class="dot"></span> Template website bertema energi & layanan publik</div>
+          <h1>Mengenal Pertamina: energi untuk negeri, informasi untuk belajar.</h1>
+          <p class="lead">
+            Halaman ini berisi ringkasan profil, layanan, program, dan contoh berita.
+            Cocok untuk tugas sekolah/kuliah atau portofolio web.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+            <a class="btn primary" href="#profil">Mulai dari Profil</a>
+            <a class="btn" href="#berita">Lihat Berita</a>
+          </div>
+        </div>
+
+        <aside class="heroCard" aria-label="Ringkasan cepat">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <strong>Ringkasan</strong>
+            <span class="chip">Demo/Template</span>
+          </div>
+          <div class="statGrid">
+            <div class="stat">
+              <div class="k" id="stat1">--</div>
+              <div class="t">Unit bisnis (contoh)</div>
+            </div>
+            <div class="stat">
+              <div class="k" id="stat2">--</div>
+              <div class="t">Program (contoh)</div>
+            </div>
+            <div class="stat">
+              <div class="k" id="stat3">--</div>
+              <div class="t">Inisiatif ESG (contoh)</div>
+            </div>
+            <div class="stat">
+              <div class="k" id="stat4">--</div>
+              <div class="t">Layanan utama (contoh)</div>
+            </div>
+          </div>
+          <div style="color:var(--muted); font-weight:700; font-size:.92rem;">
+            * Angka di atas hanya contoh. Silakan ganti dengan data yang kamu pakai.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="container">
+        <div class="sectionTitle">
+          <div>
+            <h2>Profil Singkat</h2>
+            <p>Perusahaan energi nasional Indonesia dengan berbagai lini usaha dari hulu hingga hilir (ringkasan untuk kebutuhan edukasi).</p>
+          </div>
+        </div>
+
+        <div class="twoCol">
+          <div class="card">
+            <h3>Visi & Misi (contoh)</h3>
+            <p>
+              Menyediakan energi yang andal, terjangkau, dan berkelanjutan, dengan komitmen pada keselamatan,
+              inovasi, dan dampak positif bagi masyarakat.
+            </p>
+            <div class="chipRow">
+              <span class="chip">Keselamatan</span>
+              <span class="chip">Inovasi</span>
+              <span class="chip">Keberlanjutan</span>
+              <span class="chip">Layanan</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Nilai Perusahaan (contoh)</h3>
+            <p>
+              Integritas, profesionalisme, kolaborasi, dan fokus pelanggan.
+              Kamu bisa ganti bagian ini dengan nilai resmi atau sumber yang kamu kutip.
+            </p>
+            <div class="timeline" style="margin-top:12px;">
+              <div class="step">
+                <div class="num">1</div>
+                <div>
+                  <strong>Fokus pelanggan</strong>
+                  <div style="color:var(--muted)">Memberikan layanan yang aman & tepat waktu.</div>
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">2</div>
+                <div>
+                  <strong>Efisiensi</strong>
+                  <div style="color:var(--muted)">Optimalisasi proses untuk hasil terbaik.</div>
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">3</div>
+                <div>
+                  <strong>Keberlanjutan</strong>
+                  <div style="color:var(--muted)">Mendukung transisi energi dan ESG.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="layanan">
+      <div class="container">
+        <div class="sectionTitle">
+          <div>
+            <h2>Layanan & Produk</h2>
+            <p>Contoh kategori layanan. Silakan sesuaikan: BBM, LPG, pelumas, avtur, logistik, hingga layanan digital.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Distribusi Energi</h3>
+            <p>Rantai pasok untuk memastikan ketersediaan energi di berbagai wilayah.</p>
+          </div>
+          <div class="card">
+            <h3>Ritel & SPBU</h3>
+            <p>Pengalaman pelanggan, layanan tambahan, dan standar keselamatan operasional.</p>
+          </div>
+          <div class="card">
+            <h3>Digital & Inovasi</h3>
+            <p>Aplikasi, pembayaran, loyalty, dan sistem informasi untuk layanan yang lebih cepat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="program">
+      <div class="container">
+        <div class="sectionTitle">
+          <div>
+            <h2>Program & Keberlanjutan</h2>
+            <p>Contoh program sosial/lingkungan dan transisi energi. Bagian ini bisa kamu isi dengan referensi dari sumber resmi.</p>
+          </div>
+        </div>
+
+        <div class="twoCol">
+          <div class="card">
+            <h3>ESG & Transisi Energi</h3>
+            <p>
+              Inisiatif efisiensi energi, pengurangan emisi, dan pengembangan energi baru-terbarukan
+              (isi sesuai bahan tugasmu).
+            </p>
+          </div>
+          <div class="card">
+            <h3>CSR & Komunitas</h3>
+            <p>
+              Pemberdayaan masyarakat, pendidikan, UMKM, dan dukungan kebencanaan.
+              Tambahkan foto/tautan sumber bila diperlukan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="berita">
+      <div class="container">
+        <div class="sectionTitle">
+          <div>
+            <h2>Berita (Contoh)</h2>
+            <p>Ini dummy content. Kalau kamu mau, aku bisa buat versi yang ambil berita real via API/RSS (butuh sumber/link).</p>
+          </div>
+        </div>
+
+        <div class="news">
+          <div class="newsList">
+            <article class="newsItem">
+              <small>Update • 04 Mar 2026</small>
+              <h4>Optimalisasi layanan energi berbasis digital (contoh)</h4>
+              <p>Ringkasan singkat berita/aktivitas. Ganti dengan berita dan sumber yang kamu gunakan.</p>
+            </article>
+            <article class="newsItem">
+              <small>Highlight • 28 Feb 2026</small>
+              <h4>Program keselamatan operasional dan pelatihan (contoh)</h4>
+              <p>Deskripsi ringkas. Tambahkan tautan sumber jika ini untuk laporan akademik.</p>
+            </article>
+            <article class="newsItem">
+              <small>Rilis • 10 Jan 2026</small>
+              <h4>Inisiatif keberlanjutan dan efisiensi energi (contoh)</h4>
+              <p>Isi ringkas. Bisa kamu ganti dengan data terverifikasi dari sumber resmi.</p>
+            </article>
+          </div>
+
+          <aside class="card">
+            <h3>Pencarian Berita (Demo)</h3>
+            <p style="color:var(--muted); margin-top:-6px;">Cari judul berita contoh di halaman ini.</p>
+            <div style="margin-top:10px;">
+              <input id="searchInput" placeholder="Ketik kata kunci..." />
+            </div>
+            <div style="margin-top:10px; color:var(--muted); font-weight:700;">
+              Hasil: <span id="searchCount">3</span> item
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="container">
+        <div class="sectionTitle">
+          <div>
+            <h2>Kontak</h2>
+            <p>Form kontak sederhana (demo). Untuk beneran kirim email, perlu backend (PHP/Node/Firebase).</p>
+          </div>
+        </div>
+
+        <div class="twoCol">
+          <div class="card">
+            <h3>Kirim Pesan</h3>
+            <form id="contactForm">
+              <input required name="nama" placeholder="Nama" />
+              <input required name="email" type="email" placeholder="Email" />
+              <textarea required name="pesan" rows="5" placeholder="Pesan"></textarea>
+              <button class="btn primary" type="submit">Kirim (Demo)</button>
+            </form>
+            <div id="formMsg" style="margin-top:10px; color:var(--muted); font-weight:700;"></div>
+          </div>
+
+          <div class="card">
+            <h3>Info</h3>
+            <p style="color:var(--muted);">
+              Kamu bisa taruh alamat, sosial media, peta, atau nomor layanan di sini.
+              Kalau ini untuk tugas, cantumkan juga daftar pustaka/sumber.
+            </p>
+            <div class="chipRow">
+              <span class="chip">Email: contoh@domain.com</span>
+              <span class="chip">Telp: (021) 000-000</span>
+              <span class="chip">Lokasi: Indonesia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <div>© <span id="year"></span> Website Informasi — Template edukasi</div>
+      <div>Made with HTML • CSS • JS</div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Demo stats animation =====
+    const stats = [
+      { id: "stat1", to: 8 },
+      { id: "stat2", to: 12 },
+      { id: "stat3", to: 5 },
+      { id: "stat4", to: 6 },
+    ];
+
+    function animateNumber(el, to, duration=800){
+      const start = 0;
+      const t0 = performance.now();
+      function frame(t){
+        const p = Math.min(1, (t - t0) / duration);
+        const val = Math.round(start + (to - start) * p);
+        el.textContent = val;
+        if(p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    stats.forEach(s => animateNumber(document.getElementById(s.id), s.to));
+
+    // ===== Smooth anchor scroll offset (sticky header) =====
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", (e)=>{
+        const id = a.getAttribute("href");
+        const target = document.querySelector(id);
+        if(!target) return;
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - 78;
+        window.scrollTo({ top: y, behavior:"smooth" });
+      });
+    });
+
+    // ===== Theme toggle (dark -> slightly lighter) =====
+    let light = false;
+    const toggleBtn = document.getElementById("toggleTheme");
+    toggleBtn.addEventListener("click", ()=>{
+      light = !light;
+      document.documentElement.style.setProperty("--bg", light ? "#0e1320" : "#0b1220");
+      document.documentElement.style.setProperty("--card", light ? "#0f1930" : "#101a2f");
+      toggleBtn.textContent = light ? "Mode: Soft" : "Mode: Dark";
+    });
+    toggleBtn.textContent = "Mode: Dark";
+
+    // ===== News search (filter items) =====
+    const searchInput = document.getElementById("searchInput");
+    const items = Array.from(document.querySelectorAll(".newsItem"));
+    const countEl = document.getElementById("searchCount");
+
+    function applyFilter(){
+      const q = (searchInput.value || "").toLowerCase().trim();
+      let visible = 0;
+      items.forEach(it=>{
+        const text = it.innerText.toLowerCase();
+        const ok = text.includes(q);
+        it.style.display = ok ? "block" : "none";
+        if(ok) visible++;
+      });
+      countEl.textContent = visible;
+    }
+    searchInput.addEventListener("input", applyFilter);
+
+    // ===== Contact form (demo only) =====
+    const form = document.getElementById("contactForm");
+    const msg = document.getElementById("formMsg");
+    form.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      msg.textContent = `Terima kasih, ${data.get("nama")}! Pesan demo kamu sudah "terkirim" 🙂`;
+      form.reset();
+    });
+
+    // ===== Footer year =====
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
